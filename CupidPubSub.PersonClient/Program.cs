@@ -95,10 +95,10 @@ static void PrintLetter(LoveLetterDto letter)
     Console.WriteLine();
     Console.WriteLine(letter.MessageVariant switch
     {
-        1 => $"Dear {letter.ToUsername}, I cannot stop thinking about you.",
-        2 => $"Hey {letter.ToUsername}, our paths should cross soon.",
-        3 => $"Hi {letter.ToUsername}, you are my secret crush.",
-        _ => $"Hi {letter.ToUsername}, you have a new admirer."
+        1 => $"Dear {letter.ToUsername}, I'm happy to see you",
+        2 => $"Hey {letter.ToUsername}, I want to meet you.",
+        3 => $"Hi {letter.ToUsername}, I'm not interested in meeting you.",
+        _ => $"Hi {letter.ToUsername}, You have a new admirer."
     });
     Console.WriteLine();
     Console.WriteLine("Press Enter to confirm receipt (or type /block <username>).");
@@ -119,12 +119,12 @@ var pending = new ConcurrentQueue<LoveLetterDto>();
 var gate = new object();
 var awaitingAck = false;
 
-void TryShowNextLetter()
+bool TryShowNextLetter()
 {
     lock (gate)
     {
         if (awaitingAck)
-            return;
+            return false;
 
         while (pending.TryDequeue(out var next))
         {
@@ -133,9 +133,11 @@ void TryShowNextLetter()
 
             awaitingAck = true;
             PrintLetter(next);
-            return;
+            return true;
         }
     }
+
+    return false;
 }
 
 var connection = new HubConnectionBuilder()
@@ -258,11 +260,13 @@ while (true)
     // Acknowledgement gating: empty line confirms the currently displayed letter
     if (line.Length == 0)
     {
+        var hadLetterToAck = false;
         lock (gate)
         {
             if (awaitingAck)
             {
                 awaitingAck = false;
+                hadLetterToAck = true;
             }
             else
             {
@@ -270,7 +274,15 @@ while (true)
             }
         }
 
-        TryShowNextLetter();
+        if (hadLetterToAck)
+        {
+            Console.WriteLine("Accepted: previous letter confirmed.");
+        }
+
+        if (!TryShowNextLetter())
+        {
+            Console.WriteLine("(No new letters right now.)");
+        }
         continue;
     }
 

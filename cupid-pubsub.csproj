@@ -5,6 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>cupid_pubsub</RootNamespace>
+    <DefaultItemExcludes>$(DefaultItemExcludes);CupidPubSub.PersonClient\bin\**;CupidPubSub.PersonClient\obj\**;CupidPubSub.CupidClient\bin\**;CupidPubSub.CupidClient\obj\**</DefaultItemExcludes>
   </PropertyGroup>
 
   <ItemGroup>
@@ -19,6 +20,12 @@
     <Compile Remove="CupidPubSub.CupidClient\**\*.cs" />
     <EmbeddedResource Remove="CupidPubSub.CupidClient\**\*" />
     <None Remove="CupidPubSub.CupidClient\**\*" />
+  </ItemGroup>
+
+  <!-- Prevent bin/obj from being picked up as Content/None and copied transitively. -->
+  <ItemGroup>
+    <Content Remove="CupidPubSub.PersonClient\bin\**;CupidPubSub.PersonClient\obj\**;CupidPubSub.CupidClient\bin\**;CupidPubSub.CupidClient\obj\**" />
+    <None Remove="CupidPubSub.PersonClient\bin\**;CupidPubSub.PersonClient\obj\**;CupidPubSub.CupidClient\bin\**;CupidPubSub.CupidClient\obj\**" />
   </ItemGroup>
 
 </Project>
