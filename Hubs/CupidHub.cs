@@ -14,11 +14,18 @@ public sealed class CupidHub(IPersonRegistry registry) : Hub
 
     public Task InitSinglePerson(PersonRegistrationDto dto)
     {
-        var result = registry.RegisterOrUpdate(Context.ConnectionId, dto);
-        if (result == PersonRegistrationResult.UsernameTaken)
-            throw new HubException($"Username '{dto.Username}' is already taken.");
+        try
+        {
+            var result = registry.RegisterOrUpdate(Context.ConnectionId, dto);
+            if (result == PersonRegistrationResult.UsernameTaken)
+                throw new HubException($"Username '{dto.Username}' is already taken.");
 
-        return Task.CompletedTask;
+            return Task.CompletedTask;
+        }
+        catch (ArgumentException ex)
+        {
+            throw new HubException(ex.Message);
+        }
     }
 }
 
