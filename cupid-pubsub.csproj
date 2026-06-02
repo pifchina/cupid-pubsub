@@ -11,4 +11,11 @@
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
   </ItemGroup>
 
+  <!-- This Web project lives at the repo root, so exclude sibling projects' sources. -->
+  <ItemGroup>
+    <Compile Remove="CupidPubSub.PersonClient\**\*.cs" />
+    <EmbeddedResource Remove="CupidPubSub.PersonClient\**\*" />
+    <None Remove="CupidPubSub.PersonClient\**\*" />
+  </ItemGroup>
+
 </Project>
