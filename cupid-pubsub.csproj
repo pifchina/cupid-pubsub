@@ -16,6 +16,9 @@
     <Compile Remove="CupidPubSub.PersonClient\**\*.cs" />
     <EmbeddedResource Remove="CupidPubSub.PersonClient\**\*" />
     <None Remove="CupidPubSub.PersonClient\**\*" />
+    <Compile Remove="CupidPubSub.CupidClient\**\*.cs" />
+    <EmbeddedResource Remove="CupidPubSub.CupidClient\**\*" />
+    <None Remove="CupidPubSub.CupidClient\**\*" />
   </ItemGroup>
 
 </Project>
