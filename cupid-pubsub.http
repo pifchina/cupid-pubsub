@@ -1,0 +1,6 @@
+@cupid_pubsub_HostAddress = http://localhost:5190
+
+GET {{cupid_pubsub_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
